@@ -17,6 +17,7 @@ services:
       - ${VLLM_MODEL}
       - --max-model-len=${VLLM_MAX_MODEL_LEN:-4096}
       - --block-size=${VLLM_BLOCK_SIZE:-128}
+      - --enforce-eager
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost:8000/health || exit 1"]
       interval: 30s
